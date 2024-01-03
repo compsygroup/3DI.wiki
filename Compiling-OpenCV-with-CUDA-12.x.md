@@ -22,13 +22,19 @@ mv opencv-${OPENCV_VERSION} opencv
 mv opencv_contrib-${OPENCV_VERSION} opencv_contrib
 ```
 
-***Step 2:*** Then, configure OpenCV in a way that's 
+***Step 2:*** Then, configure OpenCV in a way that CUDA is supported. Make sure that the `CUDA_ARCH_BIN` parameter below is **compatible with your device**; see this link for finding the riught matching
+***
+ CUDA arch with your GPU
 ```
 mkdir -p build && cd build
 
 # Configure
 
-cmake -D CMAKE_INSTALL_PREFIX=/usr/local  -DBUILD_JPEG=ON -DBUILD_WEBP=ON -DBUILD_PNG=ON -DBUILD_TIFF=ON -DWITH_FFMPEG=ON -DOPENCV_EXTRA_MODULES_PATH=../opencv_contrib/modules -D WITH_TBB=ON -D ENABLE_FAST_MATH=1 -D CUDA_FAST_MATH=1 -D WITH_CUBLAS=1 -D WITH_CUDA=ON -D BUILD_opencv_cudacodec=OFF -D WITH_CUDNN=ON -D OPENCV_DNN_CUDA=ON -D CUDA_ARCH_BIN=8.6 -D WITH_V4L=ON -D WITH_QT=OFF -D WITH_FFMPEG=ON -D WITH_OPENGL=ON -D WITH_GSTREAMER=ON -D OPENCV_GENERATE_PKGCONFIG=ON -D OPENCV_PC_FILE_NAME=opencv.pc -D OPENCV_ENABLE_NONFREE=ON -D INSTALL_PYTHON_EXAMPLES=OFF -D INSTALL_C_EXAMPLES=OFF -D BUILD_EXAMPLES=OFF ../opencv -D CMAKE_CXX_STANDARD=14
+cmake -D CMAKE_INSTALL_PREFIX=/usr/local  -DBUILD_JPEG=ON -DBUILD_WEBP=ON -DBUILD_PNG=ON -DBUILD_TIFF=ON -DWITH_FFMPEG=ON \
+-DOPENCV_EXTRA_MODULES_PATH=../opencv_contrib/modules -D WITH_TBB=ON -D ENABLE_FAST_MATH=1 -D CUDA_FAST_MATH=1 -D WITH_CUBLAS=1  \
+-D WITH_CUDA=ON -D BUILD_opencv_cudacodec=OFF -D WITH_CUDNN=ON -D OPENCV_DNN_CUDA=ON -D CUDA_ARCH_BIN=6.1 -D WITH_V4L=ON -D WITH_QT=OFF \
+-D WITH_FFMPEG=ON -D WITH_OPENGL=ON -D WITH_GSTREAMER=ON -D OPENCV_GENERATE_PKGCONFIG=ON -D OPENCV_PC_FILE_NAME=opencv.pc \
+-D OPENCV_ENABLE_NONFREE=ON -D INSTALL_PYTHON_EXAMPLES=OFF -D INSTALL_C_EXAMPLES=OFF -D BUILD_EXAMPLES=OFF ../opencv -D CMAKE_CXX_STANDARD=14
 ```
 
 ***Step 3:*** Compile and install OpenCV
@@ -36,3 +42,5 @@ cmake -D CMAKE_INSTALL_PREFIX=/usr/local  -DBUILD_JPEG=ON -DBUILD_WEBP=ON -DBUIL
 make -j 8 
 sudo make install
 ```
+
+***

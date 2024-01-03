@@ -22,7 +22,7 @@ mv opencv-${OPENCV_VERSION} opencv
 mv opencv_contrib-${OPENCV_VERSION} opencv_contrib
 ```
 
-***Step 2:*** Then, configure OpenCV in a way that CUDA is supported. Make sure that the `CUDA_ARCH_BIN` parameter below is **compatible with your device**; see this link for finding the riught matching
+***Step 2:*** Then, configure OpenCV in a way that CUDA is supported. Make sure that the `CUDA_ARCH_BIN` parameter below is **compatible with your device**; see [this link](https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/) for finding the right CUDA arch for your device (we set `CUDA_ARCH_BIN=6.1` for a GTX 1070, which has `compute_61` capability)
 ***
  CUDA arch with your GPU
 ```
